@@ -1,0 +1,12 @@
+dist/
+target/
+*.log
+__pycache__/
+*.pyc
+node_modules/
+# Secret keys stay out of the repository, see nginx-ui plugin key init.
+*.key
+/io.github.aurakomputer.filemanager-0.1.0.tar.gz
+/io.github.aurakomputer.filemanager-0.1.0.tar.gz.sha256
+/io.github.aurakomputer.databasemanager-0.1.0.tar.gz
+/io.github.aurakomputer.databasemanager-0.1.0.tar.gz.sha256

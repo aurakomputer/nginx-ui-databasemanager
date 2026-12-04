@@ -1,0 +1,60 @@
+{
+  "id": "io.github.aurakomputer.databasemanager",
+  "name": "Database Manager",
+  "version": "0.2.0",
+  "api_version": 1,
+  "server": {
+    "executables": {
+      "linux-amd64": "dist/linux-amd64/databasemanager"
+    },
+    "lifecycle": "on_demand",
+    "idle_timeout_seconds": 300
+  },
+  "webapp": {
+    "bundle_path": "webapp/dist/main.js",
+    "style_path": "webapp/dist/style.css"
+  },
+  "capabilities": ["http"],
+  "permissions": ["network"],
+  "http": {
+    "listen": "unix"
+  },
+  "settings_schema": {
+    "header": "Database Manager settings.",
+    "settings": [
+      {
+        "key": "default_driver",
+        "display_name": "Default Driver",
+        "type": "select",
+        "default": "mysql",
+        "options": [
+          { "label": "MySQL / MariaDB", "value": "mysql" },
+          { "label": "PostgreSQL", "value": "postgres" },
+          { "label": "SQLite", "value": "sqlite" }
+        ],
+        "help_text": "Default database driver used when creating a new connection."
+      },
+      {
+        "key": "default_root_password",
+        "display_name": "Default Root Password",
+        "type": "secret",
+        "default": "",
+        "help_text": "Default root/admin password pre-filled for client connections when password is left blank."
+      },
+      {
+        "key": "sqlite_dir",
+        "display_name": "SQLite Base Directory",
+        "type": "text",
+        "default": "/var/www",
+        "help_text": "Allowed base directory for SQLite database files."
+      },
+      {
+        "key": "allow_write_queries",
+        "display_name": "Allow Write / DDL Queries",
+        "type": "bool",
+        "default": true,
+        "help_text": "Allow INSERT, UPDATE, DELETE, CREATE, DROP, and GRANT queries."
+      }
+    ]
+  }
+}
